@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview Faixa Global STLFLIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter Tight", Arial, sans-serif;
+      background: #f5f7fb;
+      color: #16192c;
+      padding-bottom: 84px;
+    }
+    .fake-store-header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 42px;
+      background: #fff;
+      border-bottom: 1px solid #e5e8ef;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .fake-store-logo {
+      font-weight: 900;
+      color: #222249;
+      letter-spacing: -0.04em;
+      font-size: 24px;
+    }
+    .fake-store-nav {
+      display: flex;
+      gap: 22px;
+      color: #596075;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .fake-hero {
+      min-height: 430px;
+      padding: 70px 42px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 42px;
+      align-items: center;
+      background: linear-gradient(135deg, #eef7ff, #f6f2ff);
+    }
+    .fake-hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(40px, 5vw, 72px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      color: #222249;
+    }
+    .fake-hero p {
+      max-width: 560px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #596075;
+      margin: 0;
+    }
+    .fake-product {
+      min-height: 320px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #263a69, #191936);
+      box-shadow: 0 24px 70px rgba(30, 40, 80, .22);
+    }
+    .fake-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      padding: 42px;
+    }
+    .fake-card {
+      min-height: 180px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #e5e8ef;
+    }
+
+    #stl-global-livebar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, #1a1938 0%, #1e2550 50%, #1a1938 100%);
+      border-top: 1px solid rgba(25, 201, 244, 0.22);
+      box-shadow: 0 -10px 36px rgba(0,0,0,.42);
+      color: #fff;
+      font-family: "Inter Tight", Arial, sans-serif;
+    }
+    .stl-livebar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.78);
+      white-space: nowrap;
+    }
+    .stl-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #19C9F4;
+      box-shadow: 0 0 0 6px rgba(25,201,244,.12);
+    }
+    .stl-livebar-countdown {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,.62);
+    }
+    .stl-time {
+      min-width: 46px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(25,201,244,.16);
+      text-align: center;
+    }
+    .stl-time strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      color: #19C9F4;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .stl-time small {
+      display: block;
+      margin-top: 2px;
+      font-size: 9px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.38);
+    }
+    .stl-livebar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: #5566BB;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom: 170px; }
+      .fake-store-header { padding: 0 18px; }
+      .fake-store-nav { display: none; }
+      .fake-hero {
+        grid-template-columns: 1fr;
+        padding: 42px 18px;
+      }
+      .fake-grid { grid-template-columns: 1fr; padding: 18px; }
+      #stl-global-livebar {
+        flex-direction: column;
+        gap: 9px;
+        padding: 10px 14px;
+      }
+      .stl-livebar-left { font-size: 10px; }
+      .stl-livebar-countdown {
+        width: 100%;
+        justify-content: center;
+        gap: 6px;
+        font-size: 11px;
+      }
+      .stl-time {
+        min-width: 40px;
+        padding: 4px 6px;
+      }
+      .stl-livebar-btn {
+        width: 100%;
+        max-width: 360px;
+        min-height: 38px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="fake-store-header">
+    <div class="fake-store-logo">STLFLIX</div>
+    <nav class="fake-store-nav">
+      <span>Impressoras</span>
+      <span>Filamentos</span>
+      <span>Cursos</span>
+      <span>Ofertas</span>
+    </nav>
+  </header>
+
+  <section class="fake-hero">
+    <div>
+      <h1>Preview da loja</h1>
+      <p>Essa tela simula uma pagina da loja para ver como a faixa global aparece por cima do conteudo.</p>
+    </div>
+    <div class="fake-product"></div>
+  </section>
+
+  <section class="fake-grid">
+    <div class="fake-card"></div>
+    <div class="fake-card"></div>
+    <div class="fake-card"></div>
+  </section>
+
+  <div id="stl-global-livebar">
+    <div class="stl-livebar-left">
+      <span class="stl-live-dot"></span>
+      <span>Evento gratuito 4 Anos STLFLIX</span>
+    </div>
+    <div class="stl-livebar-countdown" id="stl-countdown" data-target="2026-06-09T23:00:00Z">
+      <span>Ao vivo em:</span>
+      <div class="stl-time"><strong id="stl-days">00</strong><small>dias</small></div>
+      <div class="stl-time"><strong id="stl-hours">00</strong><small>horas</small></div>
+      <div class="stl-time"><strong id="stl-mins">00</strong><small>min</small></div>
+      <div class="stl-time"><strong id="stl-secs">00</strong><small>seg</small></div>
+    </div>
+    <a class="stl-livebar-btn" href="#">Garantir minha vaga</a>
+  </div>
+
+  <script>
+    (function () {
+      function initSTLCountdown() {
+        var wrap = document.getElementById("stl-countdown");
+        if (!wrap) return;
+        var target = new Date(wrap.getAttribute("data-target") || "2026-06-09T23:00:00Z");
+        function pad(n) { return String(n).padStart(2, "0"); }
+        function setText(id, value) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = value;
+        }
+        function tick() {
+          var diff = target.getTime() - Date.now();
+          var days = diff <= 0 ? 0 : Math.floor(diff / 86400000);
+          var hours = diff <= 0 ? 0 : Math.floor((diff % 86400000) / 3600000);
+          var mins = diff <= 0 ? 0 : Math.floor((diff % 3600000) / 60000);
+          var secs = diff <= 0 ? 0 : Math.floor((diff % 60000) / 1000);
+          setText("stl-days", pad(days));
+          setText("stl-hours", pad(hours));
+          setText("stl-mins", pad(mins));
+          setText("stl-secs", pad(secs));
+        }
+        tick();
+        setInterval(tick, 1000);
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initSTLCountdown);
+      } else {
+        initSTLCountdown();
+      }
+    })();
+  </script>
+</body>
+</html>
